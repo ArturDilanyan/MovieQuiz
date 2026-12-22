@@ -3,6 +3,9 @@ import UIKit
 final class MovieQuizViewController: UIViewController {
     // MARK: - IBOutlets
     
+    
+    @IBOutlet weak private var noButton: UIButton!
+    @IBOutlet weak private var yesButton: UIButton!
     @IBOutlet weak private var counterLabel: UILabel!
     @IBOutlet weak private var textLabel: UILabel!
     @IBOutlet weak private var imageView: UIImageView!
@@ -55,17 +58,11 @@ final class MovieQuizViewController: UIViewController {
     // MARK: - IBActions
     
     @IBAction private func yesButtonClicked(_ sender: UIButton) {
-        
-        let currentQuestion = questions[currentQuestionIndex]
-        let givenAnswer = true
-        showAnswerResult(isCorrect: givenAnswer == currentQuestion.correctAnswer)
+        handleAnswer(true)
     }
     
     @IBAction private func noButtonClicked(_ sender: UIButton) {
-        
-        let currentQuestion = questions[currentQuestionIndex]
-        let givenAnswer = false
-        showAnswerResult(isCorrect: givenAnswer == currentQuestion.correctAnswer)
+        handleAnswer(false)
     }
     
     // MARK: - Private Methods
@@ -97,13 +94,13 @@ final class MovieQuizViewController: UIViewController {
         
         DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
             self.showNextQuestionOrResults()
-            
         }
-        
+        setButtonsEnable(false)
     }
     
     
     private func showNextQuestionOrResults() {
+        setButtonsEnable(true)
         if currentQuestionIndex == questions.count - 1 {
             
             let resultText = QuizResultsViewModel(
@@ -142,7 +139,15 @@ final class MovieQuizViewController: UIViewController {
         
     }
     
+    private func handleAnswer(_ answer:Bool) {
+        let currentQuestion = questions[currentQuestionIndex]
+        showAnswerResult(isCorrect: answer == currentQuestion.correctAnswer)
+    }
     
+    private func setButtonsEnable(_ isEnabled: Bool) {
+        yesButton.isEnabled = isEnabled
+        noButton.isEnabled = isEnabled
+    }
 }
 
 
